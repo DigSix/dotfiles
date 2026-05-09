@@ -1,0 +1,17 @@
+*
+
+!.gitignore
+
+!colors/
+!hypr/
+!nvim/
+!waybar/
+!kitty/
+!quickshell/
+
+!colors/**
+!hypr/**
+!nvim/**
+!waybar/**
+!kitty/**
+!quickshell/**

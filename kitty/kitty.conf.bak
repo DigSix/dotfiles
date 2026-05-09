@@ -1,0 +1,24 @@
+# BEGIN_KITTY_FONTS
+font_family      family='JetBrainsMono Nerd Font Mono' postscript_name=JetBrainsMonoNFM-Regular
+bold_font        auto
+italic_font      auto
+bold_italic_font auto
+font_size 12
+# END_KITTY_FONTS
+
+confirm_os_window_close 0
+cursor_trail 1
+cursor_shape beam
+cursor_beam_thickness 4
+cursor_stop_blinking_after 0
+cursor_shape_unfocused unchanged
+cursor_blink_interval 0.5
+window_padding_width 25
+enable_audio_bell yes
+
+
+
+# BEGIN_KITTY_THEME
+# Adwaita darker
+include current-theme.conf
+# END_KITTY_THEME

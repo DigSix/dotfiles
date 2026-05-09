@@ -1,0 +1,31 @@
+/* ============================================
+   Waybar — Min Dark + Gruvbox
+   Place at: ~/.config/waybar/colors.css
+   Include in style.css: @import "colors.css";
+   ============================================ */
+
+:root {
+    --bg:         #1d1d20;
+    --bg-side:    #161618;
+    --bg-float:   #2a2a2a;
+    --bg-sel:     #3c3836;
+    --bg-hover:   #504945;
+    --border:     #3c3836;
+
+    --fg:         #ebdbb2;
+    --fg-dim:     #928374;
+    --fg-dark:    #504945;
+
+    --red:        #fb4934;
+    --green:      #b8bb26;
+    --yellow:     #fabd2f;
+    --blue:       #83a598;
+    --purple:     #d3869b;
+    --aqua:       #8ec07c;
+    --orange:     #fe8019;
+
+    --accent:     #83a598;
+    --error:      #fb4934;
+    --warn:       #fabd2f;
+    --info:       #8ec07c;
+}

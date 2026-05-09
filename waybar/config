@@ -1,0 +1,157 @@
+{
+    "layer": "top",
+    "position": "top",
+    "spacing": 4,
+    "reload_style_on_change": true,
+    "exclusive": true,
+    "margin-top": 8,
+    "margin-left": 192,
+    "margin-right": 192,
+
+    "modules-left": [
+        "clock",
+        "hyprland/workspaces"
+    ],
+    "modules-center": [
+        "hyprland/window"
+    ],
+    "modules-right": [
+        "pulseaudio",
+        "memory",
+        "cpu",
+        "temperature",
+        "tray",
+        "group/group-power"
+    ],
+
+    // ============================================
+    // LEFT
+    // ============================================
+    "clock": {
+        "timezone": "America/Sao_Paulo",
+        "format": "{:%H:%M}",
+        "format-alt": "{:%d/%m/%Y}",
+        "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "on-click": "activate",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "urgent": "!",
+            "active": "",
+            "default": ""
+        },
+        "persistent-workspaces": {
+            "1": [],
+            "2": [],
+            "3": []
+        }
+    },
+
+    // ============================================
+    // CENTER
+    // ============================================
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 60,
+        "separate-outputs": true,
+        "rewrite": {
+            // Clean up common window titles
+            "(.*) — Mozilla Firefox": "$1",
+            "(.*) - fish": "$1",
+            "(.*) - zsh": "$1",
+            "(.*) - nvim": "$1"
+        }
+    },
+
+    // ============================================
+    // RIGHT
+    // ============================================
+    "pulseaudio": {
+        "scroll-step": 5,
+        "format": "{icon} {format_source}",
+        "format-muted": "󰝟 {format_source}",
+        "format-source": "",
+        "format-source-muted": "󰍭",
+        "format-bluetooth": "󰂯 {volume}%",
+        "format-icons": {
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "MEM {used:0.1f}G"
+    },
+
+    "cpu": {
+        "interval": 5,
+        "format": "CPU {usage}%"
+    },
+
+    "temperature": {
+        // k10temp = AMD CPU sensor
+        "hwmon-path": "/sys/class/hwmon/hwmon4/temp1_input",
+        "critical-threshold": 80,
+        "format": "TEMP {temperatureC}°C",
+        "format-critical": "TEMP {temperatureC}°C !"
+    },
+
+    "tray": {
+        "spacing": 8,
+        "icon-size": 14
+    },
+
+    // ============================================
+    // POWER GROUP (Hyprland native commands)
+    // ============================================
+    "group/group-power": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 300,
+            "children-class": "not-power",
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "custom/power",
+            "custom/reboot",
+            "custom/lock",
+            "custom/quit"
+        ]
+    },
+
+    // Quit Hyprland session
+    "custom/quit": {
+        "format": "󰗼",
+        "tooltip": false,
+        "on-click": "hyprctl dispatch exit"
+    },
+
+    // Lock screen — usando hyprlock (nativo do Hyprland)
+    // Se não tiver hyprlock instalado: sudo pacman -S hyprlock
+    "custom/lock": {
+        "format": "󰍁",
+        "tooltip": false,
+        "on-click": "hyprlock"
+    },
+
+    "custom/reboot": {
+        "format": "󰜉",
+        "tooltip": false,
+        "on-click": "systemctl reboot"
+    },
+
+    "custom/power": {
+        "format": "󰐥",
+        "tooltip": false,
+        "on-click": "systemctl poweroff"
+    }
+}

@@ -1,0 +1,229 @@
+/* ============================================
+   Waybar — Min Dark + Gruvbox
+   Purist + Fancy
+   ============================================ */
+
+@define-color bg          #1d1d20;
+@define-color bg_bar      rgba(29, 29, 32, 0.90);
+@define-color bg_module   rgba(255, 255, 255, 0.04);
+@define-color bg_sel      #3c3836;
+@define-color border      rgba(255, 255, 255, 0.06);
+
+@define-color fg          #ebdbb2;
+@define-color fg_dim      #928374;
+
+@define-color red         #fb4934;
+@define-color green       #b8bb26;
+@define-color yellow      #fabd2f;
+@define-color blue        #83a598;
+@define-color purple      #d3869b;
+@define-color aqua        #8ec07c;
+@define-color orange      #fe8019;
+
+/* ============================================
+   RESET
+   ============================================ */
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 12px;
+    font-weight: 500;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* ============================================
+   BAR
+   ============================================ */
+window#waybar {
+    background: @bg_bar;
+    color: @fg;
+    border: 1px solid @border;
+    border-radius: 6px;
+    margin: 8px 0 0 0;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* ============================================
+   WORKSPACES
+   ============================================ */
+#workspaces {
+    margin: 0 4px;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: @fg_dim;
+    background: transparent;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+#workspaces button:hover {
+    color: @fg;
+    background: @bg_module;
+}
+
+#workspaces button.active {
+    color: @blue;
+    border-bottom: 2px solid @blue;
+}
+
+#workspaces button.urgent {
+    color: @red;
+    border-bottom: 2px solid @red;
+}
+
+/* ============================================
+   CENTER — Window title
+   ============================================ */
+#window {
+    color: @fg_dim;
+    font-size: 11px;
+    padding: 0 12px;
+}
+
+/* ============================================
+   MODULES — base style
+   ============================================ */
+#clock,
+#cpu,
+#memory,
+#temperature,
+#pulseaudio,
+#tray,
+#custom-power,
+#custom-reboot,
+#custom-lock,
+#custom-quit {
+    padding: 0 12px;
+    margin: 3px 2px;
+    background: @bg_module;
+    border: 1px solid @border;
+    border-radius: 6px;
+    color: @fg;
+}
+
+/* ============================================
+   CLOCK
+   ============================================ */
+#clock {
+    color: @fg;
+    font-weight: bold;
+    background: rgba(131, 165, 152, 0.10); /* blue tint */
+		border-color: rgba(131, 165, 152, 0.20);
+}
+
+/* ============================================
+   SYSTEM STATS
+   ============================================ */
+#cpu {
+    color: @aqua;
+}
+
+#memory {
+    color: @blue;
+}
+
+#temperature {
+    color: @yellow;
+}
+
+#temperature.critical {
+    color: @red;
+    background: rgba(251, 73, 52, 0.15);
+    border-color: rgba(251, 73, 52, 0.30);
+}
+
+/* ============================================
+   AUDIO
+   ============================================ */
+#pulseaudio {
+    color: @purple;
+}
+
+#pulseaudio.muted {
+    color: @fg_dim;
+}
+
+/* ============================================
+   TRAY
+   ============================================ */
+#tray {
+    padding: 0 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background: rgba(251, 73, 52, 0.15);
+}
+
+/* ============================================
+   POWER GROUP
+   ============================================ */
+#group-power {
+    background: transparent;
+    border: none;
+    margin: 3px 2px;
+}
+
+#custom-power {
+    color: @red;
+    background: rgba(251, 73, 52, 0.08);
+    border-color: rgba(251, 73, 52, 0.20);
+}
+
+#custom-power:hover {
+    background: rgba(251, 73, 52, 0.20);
+}
+
+#custom-reboot {
+    color: @orange;
+}
+
+#custom-lock {
+    color: @yellow;
+}
+
+#custom-quit {
+    color: @fg_dim;
+}
+
+/* Hover geral nos módulos interativos */
+#pulseaudio:hover,
+#custom-reboot:hover,
+#custom-lock:hover,
+#custom-quit:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* ============================================
+   TOOLTIP
+   ============================================ */
+tooltip {
+    background: #2a2a2a;
+    border: 1px solid @border;
+    border-radius: 6px;
+    color: @fg;
+}
+
+tooltip label {
+    padding: 6px 10px;
+    color: @fg;
+}
+
+/* ============================================
+   ANIMAÇÃO DE ALERTA
+   ============================================ */
+@keyframes blink {
+    to { background: rgba(251, 73, 52, 0.40); }
+}
